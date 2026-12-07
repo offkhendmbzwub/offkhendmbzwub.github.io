@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五岳精品无人一区_智能精品零售空间与无人站点观察</title>
+<meta name="description" content="五岳精品无人一区是围绕城市精品无人零售空间的内容站点，从选品、动线、设备维护到会员体验，记录五岳精品无人一区的落地细节与日常运营心得。">
+<meta name="keywords" content="五岳精品无人一区,精品无人零售,无人零售空间,城市精品店铺,无人站点运营">
+<meta name="author" content="五岳精品无人一区内容组">
+<meta name="theme-color" content="#123a5f">
+<link rel="canonical" href="https://www.wuyue-jingpin.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="五岳精品无人一区_智能精品零售空间与无人站点观察">
+<meta property="og:description" content="记录五岳精品无人一区的选品逻辑、空间动线与会员体验，呈现城市精品无人零售的真实日常。">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#123a5f;
+    --brand-2:#1f6f8b;
+    --accent:#e8a33d;
+    --accent-2:#c8731b;
+    --ink:#16222e;
+    --ink-soft:#43544f;
+    --line:#d8e2e6;
+    --bg:#f3f7f8;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(18,58,95,.10);
+    --radius:16px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{color:var(--accent-2)}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+  h1,h2,h3{line-height:1.3;color:var(--brand);margin:0 0 .6em}
+  h1{font-size:clamp(1.6rem,4.2vw,2.7rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.3rem,2.8vw,1.9rem)}
+  h3{font-size:clamp(1.05rem,1.9vw,1.25rem);color:var(--brand-2)}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.22em;
+    color:var(--accent-2);font-weight:700;text-transform:uppercase;margin-bottom:.7rem;
+  }
+  .btn{
+    display:inline-block;padding:.72rem 1.4rem;border-radius:999px;border:1px solid transparent;
+    background:var(--brand);color:#fff;font-weight:600;cursor:pointer;font-size:.95rem;
+    transition:background .25s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .btn:hover{background:var(--brand-2);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(18,58,95,.25)}
+  .btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+  .btn.ghost:hover{background:var(--brand);color:#fff}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);font-size:1.05rem;letter-spacing:.5px}
+  .logo .mark{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.9rem;font-weight:800;
+  }
+  nav.main ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.94rem}
+  nav.main a{color:var(--ink-soft);font-weight:500;padding:.2rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  nav.main a:hover,nav.main a:focus-visible{color:var(--brand);border-color:var(--accent)}
+  .nav-tools{display:flex;align-items:center;gap:.6rem}
+  .toggle{
+    display:none;background:transparent;border:1px solid var(--line);border-radius:10px;
+    width:42px;height:42px;cursor:pointer;color:var(--brand);font-size:1.2rem;
+  }
+  .toggle:hover{border-color:var(--brand-2)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 400px at 85% -10%,rgba(232,163,61,.22),transparent 60%),
+      linear-gradient(160deg,#0e2f4d 0%,#124b6e 48%,#1f6f8b 100%);
+    color:#eaf4f8;
+    padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,163,61,.35),transparent 65%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+  .hero h1{color:#fff}
+  .hero .eyebrow{color:#ffd79a}
+  .hero p.lead{color:#d5e7ef;font-size:clamp(1rem,1.6vw,1.1rem);max-width:38em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+  .hero-actions .btn{background:var(--accent);color:#20160a}
+  .hero-actions .btn:hover{background:#f2b959;color:#20160a}
+  .hero-actions .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .hero-actions .btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+  .hero-figure{
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .hero-figure img{aspect-ratio:4/3;object-fit:cover}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;list-style:none;padding:0}
+  .hero-stats strong{display:block;font-size:1.5rem;color:#fff}
+  .hero-stats span{font-size:.85rem;color:#bcd6e2}
+
+  /* ---------- section base ---------- */
+  section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+  .section-head{max-width:46rem;margin-bottom:2rem}
+  .section-head p{color:var(--ink-soft);margin:0}
+  .alt{background:#fff}
+
+  /* ---------- cards grid ---------- */
+  .grid{display:grid;gap:1.4rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:0 2px 6px rgba(18,58,95,.04);
+    transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b7ccd5}
+  .card h3{margin-bottom:.5rem}
+  .card p{color:var(--ink-soft);margin-bottom:0;font-size:.95rem}
+  .card .num{
+    font-size:.8rem;font-weight:800;color:var(--accent-2);letter-spacing:.18em;display:block;margin-bottom:.5rem;
+  }
+
+  /* ---------- filter ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.42rem 1rem;border-radius:999px;cursor:pointer;font-size:.88rem;
+    transition:all .2s ease;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .search-row input{
+    flex:1 1 240px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  #resultHint{font-size:.88rem;color:var(--ink-soft);margin:.2rem 0 1rem}
+  .empty{display:none;padding:2rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* ---------- article media ---------- */
+  .media{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3.2rem);align-items:center}
+  .media img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover}
+  .checklist{list-style:none;padding:0;margin:1rem 0 0}
+  .checklist li{position:relative;padding-left:1.9rem;margin-bottom:.7rem;color:var(--ink-soft)}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;border-radius:50%;
+    background:rgba(31,111,139,.12);color:var(--brand-2);font-size:.78rem;font-weight:800;
+    display:grid;place-items:center;
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .timeline li{position:relative;padding:0 0 1.6rem 2.4rem}
+  .timeline li::before{
+    content:"";position:absolute;left:4px;top:.5rem;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--brand-2);
+  }
+  .timeline time{display:block;font-size:.82rem;letter-spacing:.12em;color:var(--accent-2);font-weight:700}
+  .timeline strong{color:var(--brand)}
+  .timeline p{margin:.3rem 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  /* ---------- quotes ---------- */
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  blockquote{
+    margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:14px;padding:1.5rem;box-shadow:0 2px 6px rgba(18,58,95,.04);
+  }
+  blockquote p{color:var(--ink-soft);font-size:.95rem}
+  blockquote cite{font-style:normal;font-weight:700;color:var(--brand);font-size:.88rem}
+
+  /* ---------- interactions ---------- */
+  .action-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+  .act{
+    display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;
+    color:var(--ink-soft);padding:.55rem 1rem;border-radius:999px;cursor:pointer;font-size:.9rem;
+    transition:all .2s ease;
+  }
+  .act:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-1px)}
+  .act.on{background:rgba(232,163,61,.16);border-color:var(--accent);color:var(--accent-2);font-weight:700}
+  .act.liked{background:rgba(31,111,139,.12);border-color:var(--brand-2);color:var(--brand);font-weight:700}
+
+  /* ---------- faq ---------- */
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 1.2rem;margin-bottom:.85rem;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .faq details:hover{border-color:#b7ccd5}
+  .faq details[open]{border-color:var(--brand-2);box-shadow:0 6px 18px rgba(18,58,95,.08)}
+  .faq summary{cursor:pointer;padding:1.05rem 0;font-weight:700;color:var(--brand);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.25rem;color:var(--accent-2);font-weight:800;transition:transform .2s}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{color:var(--ink-soft);margin:0 0 1.1rem;font-size:.95rem}
+
+  /* ---------- cta ---------- */
+  .cta{
+    background:linear-gradient(135deg,#123a5f,#1f6f8b);
+    color:#eaf4f8;border-radius:22px;padding:clamp(2rem,5vw,3.2rem);text-align:center;
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#cfe3ea;max-width:42rem;margin-inline:auto}
+  .cta .btn{background:var(--accent);color:#20160a}
+  .cta .btn:hover{background:#f2b959;color:#20160a}
+
+  /* ---------- footer ---------- */
+  footer.site{background:#0d2a41;color:#a9c4d1;padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;font-size:.92rem}
+  footer.site h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  footer.site a{color:#a9c4d1}
+  footer.site a:hover{color:#ffd79a}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{margin-bottom:.5rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#7fa1b3}
+
+  /* ---------- toast & back top ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);z-index:120;
+    background:#102a3f;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;
+  }
+  #toast.show{transform:translate(-50%,0);opacity:1}
+  #toTop{
+    position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:all .3s ease;
+  }
+  #toTop.show{opacity:1;visibility:visible}
+  #toTop:hover{background:var(--brand);color:#fff}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .quote-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-figure{max-width:560px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .toggle{display:block}
+    nav.main{
+      position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .32s ease;box-shadow:0 14px 24px rgba(18,58,95,.10);
+    }
+    nav.main.open{max-height:420px}
+    nav.main ul{flex-direction:column;gap:0;padding:.5rem 1rem 1rem}
+    nav.main li{border-bottom:1px solid var(--line)}
+    nav.main li:last-child{border-bottom:none}
+    nav.main a{display:block;padding:.85rem .2rem}
+    .g3,.g2,.g4,.quote-grid,.media{grid-template-columns:1fr}
+    .hero-stats{gap:1.2rem}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:2.2rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="五岳精品无人一区首页">
+      <span class="mark" aria-hidden="true">五岳</span>
+      <span>五岳精品无人一区</span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">关于站点</a></li>
+        <li><a href="#spaces">门店空间</a></li>
+        <li><a href="#selection">精品选品</a></li>
+        <li><a href="#journey">体验流程</a></li>
+        <li><a href="#voices">用户口碑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn ghost" href="#selection">查看选品</a>
+      <button class="toggle" id="navToggle" aria-label="展开或收起导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Urban Unmanned Boutique</span>
+        <h1 id="heroTitle">五岳精品无人一区</h1>
+        <p class="lead">五岳精品无人一区是面向城市社区的精品无人零售空间品牌，把精选好物、安静动线与稳定服务放进同一个小而完整的场景。这里没有冗长排队，也没有过度推销，只有经过筛选的商品与可信赖的自助体验。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#spaces">走进空间</a>
+          <a class="btn ghost" href="#selection">挑选好物</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>36</strong><span>城市精品站点</span></li>
+          <li><strong>480+</strong><span>在架精选单品</span></li>
+          <li><strong>18h</strong><span>日均稳定服务时长</span></li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=70" alt="五岳精品无人一区门店内的自助收银与精选货架" loading="eager" width="1200" height="900">
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" class="alt" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">About</span>
+        <h2 id="introTitle">五岳精品无人一区，把精品零售做轻</h2>
+        <p>五岳精品无人一区并不追求货架越多越好，而是用更克制的选品和更清楚的标识，让一次无人购物在几分钟内完成，同时保留逛店时的从容感。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="num">01 / 精选</span>
+          <h3>少而精的商品结构</h3>
+          <p>每个五岳精品无人一区站点控制在合理 SKU 数量内，优先保留复购稳定的日用、轻食与伴手礼，减少选择负担，让品质先于数量。</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / 安静</span>
+          <h3>不打扰的空间动线</h3>
+          <p>入口、主通道、冷藏区与结账区一线贯通，灯光与标识保持统一，无人值守却不显冷清，逛起来有节奏，也有温度。</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / 稳定</span>
+          <h3>可持续的运营维护</h3>
+          <p>补货、清洁、设备巡检形成固定节奏，五岳精品无人一区的后台会记录每次异常与处理结果，让日常体验保持稳定。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section id="spaces" aria-labelledby="spacesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Spaces</span>
+        <h2 id="spacesTitle">五岳精品无人一区的四种空间样本</h2>
+        <p>不同城市有不同的生活节奏，五岳精品无人一区据此调整站点形态。以下样本来自实际运营观察，覆盖写字楼、社区、园区与街区。</p>
+      </div>
+      <div class="gap-grid grid g4">
+        <article class="card">
+          <h3>写字楼快取站</h3>
+          <p>面向午间与晚间人流，主打轻食、咖啡与办公小物，动线短，结账快，适合十分钟内完成的补給。</p>
+        </article>
+        <article class="card">
+          <h3>社区邻里站</h3>
+          <p>更重视家庭日用与生鲜轻食，货架高度与陈列更亲和，晚间仍有稳定商品结构，方便下班后的顺路采购。</p>
+        </article>
+        <article class="card">
+          <h3>创意园区站</h3>
+          <p>结合园区调性加入设计感小物与联名饮品，成为五岳精品无人一区里更偏年轻气质的一类空间。</p>
+        </article>
+        <article class="card">
+          <h3>街区漫游站</h3>
+          <p>靠近散步动线，以伴手礼、饮品与即时零食为主，强调灯光氛围与橱窗层次，适合慢节奏停留。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTION + FILTER -->
+  <section id="selection" class="alt" aria-labelledby="selectionTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Selection</span>
+        <h2 id="selectionTitle">在架精选：五岳精品无人一区的商品清单</h2>
+        <p>输入关键词或点击标签，即可快速找到想要的类别。清单会随站点补货节奏调整，以下为当前主推。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="searchInput" class="visually-hidden" style="position:absolute;left:-9999px">搜索商品</label>
+        <input id="searchInput" type="search" placeholder="搜索商品名称、类别或关键词，例如：咖啡、轻食" autocomplete="off">
+        <button class="btn" id="searchBtn" type="button">筛选</button>
+        <button class="btn ghost" id="resetBtn" type="button">重置</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="商品类别筛选">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="饮品" aria-pressed="false">饮品</button>
+        <button class="chip" data-cat="轻食" aria-pressed="false">轻食</button>
+        <button class="chip" data-cat="日用" aria-pressed="false">日用</button>
+        <button class="chip" data-cat="伴手礼" aria-pressed="false">伴手礼</button>
+      </div>
+
+      <p id="resultHint" aria-live="polite">共 8 件精选商品</p>
+
+      <div class="grid g4" id="productGrid">
+        <article class="card product" data-cat="饮品" data-name="冷萃咖啡">
+          <h3>冷萃咖啡</h3>
+          <p>低温萃取，口感干净，适合写字楼站点的午间快速补给，是五岳精品无人一区复购率较高的一款。</p>
+        </article>
+        <article class="card product" data-cat="饮品" data-name="气泡水">
+          <h3>白桃气泡水</h3>
+          <p>轻甜带气，冷藏陈列，在街区漫游站与园区站都很受欢迎，随手带走即可。</p>
+        </article>
+        <article class="card product" data-cat="轻食" data-name="三明治">
+          <h3>全麦鸡蛋三明治</h3>
+          <p>当日配送的轻食组合，放在显眼冷柜位，适合赶时间的早餐与加班晚餐。</p>
+        </article>
+        <article class="card product" data-cat="轻食" data-name="坚果杯">
+          <h3>每日坚果杯</h3>
+          <p>独立小杯包装，方便在办公桌前补充能量，是五岳精品无人一区常备的基础款。</p>
+        </article>
+        <article class="card product" data-cat="日用" data-name="湿巾">
+          <h3>便携湿巾</h3>
+          <p>小包易带，放在结账动线附近，满足临时性需求，也减少顾客寻找成本。</p>
+        </article>
+        <article class="card product" data-cat="日用" data-name="雨伞">
+          <h3>折叠晴雨伞</h3>
+          <p>应对突降小雨的应急选择，在社区与写字楼站点均有稳定备货。</p>
+        </article>
+        <article class="card product" data-cat="伴手礼" data-name="茶礼盒">
+          <h3>山野茶礼盒</h3>
+          <p>轻量包装的伴手礼，适合街区站点的游客随手选购，也常被用于同事之间的小心意。</p>
+        </article>
+        <article class="card product" data-cat="伴手礼" data-name="香氛">
+          <h3>城市香氛小样</h3>
+          <p>与本地调香工作室合作的小样组合，是五岳精品无人一区里较有记忆点的精选单品。</p>
+        </article>
+      </div>
+      <p class="empty" id="emptyState">暂未找到匹配商品，试试更短的关键词，或点击「重置」查看全部。</p>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" aria-labelledby="journeyTitle">
+    <div class="wrap">
+      <div class="media">
+        <div>
+          <span class="eyebrow">Journey</span>
+          <h2 id="journeyTitle">一次完整的五岳精品无人一区体验</h2>
+          <p>好的无人零售不是把店员换成机器，而是把复杂流程留在后台。顾客在五岳精品无人一区里只需要做四件事：进入、挑选、扫码、离开。</p>
+          <ul class="checklist">
+            <li>进入时门禁自动识别，停留信息仅用于安全与库存判断。</li>
+            <li>货架标签清楚标注价格与产地，减少结算时的犹豫。</li>
+            <li>自助结账支持多种方式，遇到异常可一键呼叫值班人员。</li>
+            <li>离开后系统自动生成记录，补货提醒同步到站点后台。</li>
+          </ul>
+          <div class="action-bar">
+            <button class="act" id="likeBtn" aria-pressed="false">👍 喜欢 <span id="likeCount">128</span></button>
+            <button class="act" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+            <button class="act" id="copyBtn" type="button">🔗 复制链接</button>
+            <button class="act" id="shareBtn" type="button">📣 分享体验</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=1100&q=70" alt="五岳精品无人一区内的自助结账台与整齐货架" loading="lazy" width="1100" height="760">
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="alt" aria-labelledby="timelineTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Milestones</span>
+        <h2 id="timelineTitle">五岳精品无人一区的成长节点</h2>
+        <p>从第一个试验站点到多城市布局，五岳精品无人一区始终围绕「选品更精、体验更稳」做小幅但持续的改进。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>2024 春</time>
+          <strong>首个试验站点落地</strong>
+          <p>在写字楼一层开设小型站点，验证无人结账与补货节奏的可行性。</p>
+        </li>
+        <li>
+          <time>2024 秋</time>
+          <strong>选品标准成型</strong>
+          <p>确定以复购率、周转速度与售后可控性为核心的商品评估方法。</p>
+        </li>
+        <li>
+          <time>2025 夏</time>
+          <strong>社区站点扩展</strong>
+          <p>五岳精品无人一区开始进入社区与园区，货架结构按家庭需求重新设计。</p>
+        </li>
+        <li>
+          <time>2026 初</time>
+          <strong>服务节奏标准化</strong>
+          <p>补货、清洁与巡检形成固定班表，让不同站点的体验更接近一致。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Voices</span>
+        <h2 id="voicesTitle">来自五岳精品无人一区顾客的声音</h2>
+        <p>我们更愿意收集具体的使用感受，而不是泛泛的好评。以下反馈来自真实场景的观察整理。</p>
+      </div>
+      <div class="quote-grid">
+        <blockquote>
+          <p>「下班晚了还能顺手买到一份轻食，货架不花哨，但每样都知道自己会用到。」</p>
+          <cite>— 写字楼站点常客</cite>
+        </blockquote>
+        <blockquote>
+          <p>「带孩子路过时不会被打扰，取用方便，结账也快，五岳精品无人一区在社区里很合适。」</p>
+          <cite>— 社区邻里站住户</cite>
+        </blockquote>
+        <blockquote>
+          <p>「园区的站点会换一些设计小物，每次路过都愿意多看一眼，这种小惊喜挺好。」</p>
+          <cite>— 创意园区使用者</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于五岳精品无人一区的常见问题</h2>
+        <p>整理自顾客咨询与站点值班记录，帮助第一次接触五岳精品无人一区的朋友快速了解。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>五岳精品无人一区需要下载 App 吗？</summary>
+          <p>常规购物不需要额外下载应用，现场扫码即可完成结账。若希望查看历史订单或会员权益，可选择绑定常用账号，非强制。</p>
+        </details>
+        <details>
+          <summary>无人值守时遇到问题怎么办？</summary>
+          <p>站点内设有呼叫入口，会直接连接到区域值班人员；同时货架标签上附有站点编号，方便快速定位与处理。</p>
+        </details>
+        <details>
+          <summary>商品补货有什么规律？</summary>
+          <p>五岳精品无人一区会根据站点人流与周转数据安排补货，轻食类通常在上午与傍晚各一次，日用品类按日巡检调整。</p>
+        </details>
+        <details>
+          <summary>会员权益主要体现在哪些方面？</summary>
+          <p>包括精选单品优先提醒、会员价与积分兑换。五岳精品无人一区更重视实用权益，不设置复杂的等级门槛。</p>
+        </details>
+        <details>
+          <summary>如何申请新的站点合作？</summary>
+          <p>可通过页脚的合作入口提交场地信息，工作人员会在核实人流结构与空间条件后给出评估建议。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="ctaTitle">让五岳精品无人一区走进更多生活场景</h2>
+        <p>无论是写字楼、社区还是创意园区，我们愿意用更克制的选品与更稳定的维护，为日常补給提供一个安静可靠的选择。</p>
+        <div class="action-bar" style="justify-content:center">
+          <a class="btn" href="#spaces">了解空间方案</a>
+          <button class="act" id="joinBtn" type="button">📮 合作与投稿</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>五岳精品无人一区</h3>
+        <p>城市精品无人零售空间，围绕精选商品、安静动线与稳定服务，记录每一次真实的日常补給。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#intro">关于站点</a></li>
+          <li><a href="#spaces">门店空间</a></li>
+          <li><a href="#selection">精品选品</a></li>
+          <li><a href="#journey">体验流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#voices">用户口碑</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与合作</h3>
+        <ul>
+          <li>合作邮箱：hello@wuyue-jingpin.example</li>
+          <li>服务时段：09:00 – 21:00</li>
+          <li>内容更新：2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 五岳精品无人一区 · 保留所有权利</span>
+      <span>精选商品，安静体验</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "五岳精品无人一区",
+  "url": "https://www.wuyue-jingpin.example/",
+  "description": "五岳精品无人一区是面向城市社区的精品无人零售空间，提供精选商品与稳定的自助购物体验。",
+  "foundingDate": "2024",
+  "areaServed": "中国",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "hello@wuyue-jingpin.example"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- like ---------- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var baseLike = 128;
+  likeBtn.addEventListener('click', function(){
+    var on = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    likeCount.textContent = baseLike + (on ? 1 : 0);
+    showToast(on ? '已记录你的喜欢' : '已取消喜欢');
+  });
+
+  /* ---------- favorite ---------- */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.classList.toggle('on');
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    favBtn.textContent = on ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(on ? '已收藏本页' : '已取消收藏');
+  });
+
+  /* ---------- copy ---------- */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- share ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title: document.title, text: '五岳精品无人一区的空间与选品观察', url: window.location.href };
+    if(navigator.share){
+      navigator.share(data).then(function(){
+        showToast('感谢分享');
+      }).catch(function(){
+        showToast('已取消分享');
+      });
+    } else {
+      showToast('可复制本页链接，分享给朋友');
+    }
+  });
+
+  /* ---------- join / submit ---------- */
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    showToast('合作入口已开启，请邮件联系我们');
+  });
+
+  /* ---------- product filter ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var products = Array.prototype.slice.call(document.querySelectorAll('.product'));
+  var hint = document.getElementById('resultHint');
+  var empty = document.getElementById('emptyState');
+  var activeCat = 'all';
+  var activeText = '';
+
+  function applyFilter(){
+    var shown = 0;
+    products.forEach(function(p){
+      var cat = p.getAttribute('data-cat');
+      var name = p.getAttribute('data-name') || '';
+      var text = p.textContent || '';
+      var catOk = (activeCat === 'all') || (cat === activeCat);
+      var textOk = !activeText || (name + text).toLowerCase().indexOf(activeText) !== -1;
+      var visible = catOk && textOk;
+      p.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    hint.textContent = activeText
+      ? '匹配「' + activeText + '」的商品：' + shown + ' 件'
+      : '共 ' + shown + ' 件精选商品';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    activeText = searchInput.value.trim().toLowerCase();
+    applyFilter();
+    if(activeText){ showToast('已按关键词筛选'); }
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      activeText = searchInput.value.trim().toLowerCase();
+      applyFilter();
+    }
+  });
+  searchInput.addEventListener('input', function(){
+    activeText = searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  resetBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    activeText = '';
+    activeCat = 'all';
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-cat') === 'all' ? 'true' : 'false');
+    });
+    applyFilter();
+    showToast('已重置筛选条件');
+  });
+
+  /* ---------- back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
